@@ -12,7 +12,7 @@ Webstacks builds clean modular sites for large SaaS brands (Calendly, Gong, Snow
 - **Palette:** ledger paper `#ece8df`, ink `#0e0f11`, night `#0c0d0f`, and signal cyan `#34e2ff` that only ever means "Perch said this out loud". Text in signal color on paper uses `#006b7e`.
 - **Type:** Inter (variable, opsz) for all reading text and display at weight 540 with tight tracking; Fraunces italic for the few words that carry the voice; JetBrains Mono only for times, tickers and journal numbers.
 - **Honesty:** the 30 minute continuation rate across the whole journal is 49.9% (10,000 of 20,024). The site says so plainly: Perch flags unusual moves, it does not call direction.
-- **Waitlist:** `/api/waitlist` in `worker.js` stores one email per key in KV `WAITLIST`. Create the namespace and fill the id in wrangler.toml before the deploy that uses it; until then the form shows a write-to-us fallback.
+- **Waitlist:** `/api/waitlist` in `worker.js` stores one email per key in KV `WAITLIST`. Namespace created Dec 5, 2026; id in wrangler.toml. If the binding is ever missing the form shows a write-to-us fallback.
 
 ## Data
 `web/src/lib/archive.json` is a fixed export from `data/journal.db` (Jan 2 to Aug 10, 2026: 22,906 detections, 147 sessions, 17 stocks) by `web/scripts/export_archive.py`. Re-run it to feature a different day.

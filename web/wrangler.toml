@@ -8,9 +8,8 @@ not_found_handling = "single-page-application"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
-# Waitlist storage. Create once with
-#   npx wrangler kv namespace create WAITLIST
-# and paste the id here before the first deploy that uses it.
-# [[kv_namespaces]]
-# binding = "WAITLIST"
-# id = ""
+# Waitlist storage (created Dec 5, 2026 with
+#   npx wrangler kv namespace create WAITLIST).
+[[kv_namespaces]]
+binding = "WAITLIST"
+id = "503f40381aaf41c9a83a7f5942c0278f"
