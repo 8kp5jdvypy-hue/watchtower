@@ -1,9 +1,24 @@
+/*
+ * perchmarkets.com, December 2026: "The Ledger".
+ * Warm ledger paper, ink, and one signal color that only ever means
+ * "Perch said this out loud". Inter for everything a person reads,
+ * Fraunces italic for the few words that carry the voice, JetBrains
+ * Mono only for data (times, tickers, numbers from the journal).
+ * Square edges, hairlines, no glow. See DESIGN-DIRECTION-2026-12.md.
+ */
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/SpaceGrotesk.woff2') format('woff2');
+  src: url('/fonts/Inter.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/FrauncesItalic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
@@ -14,139 +29,141 @@
 }
 
 :root {
-  /* deep graphite / near-black with a cold blue undertone */
-  --bg: #05070a;
-  --bg-1: #0a0d12;
-  --bg-2: #10141b;
-  --line: #1c222c;
-  --ink: #eef2f6;
-  --ink-dim: #8b95a3;
-  /* 2.68:1 against --bg at the old #4d5563 -- fails WCAG AA (4.5:1) for
-     the actual body text it's used on (footer disclaimer, demo-tag
-     labels, fine print). Lightened to clear AA with some margin while
-     staying visibly dimmer than --ink-dim, so the ink/ink-dim/ink-faint
-     hierarchy still reads correctly. */
-  --ink-faint: #737f94;
+  --paper: #ece8df;
+  --paper-2: #e2ddd1;
+  --ink: #0e0f11;
+  --ink-2: #2b2d31;
+  --muted: #5f5d57;
+  --hair: rgba(14, 15, 17, 0.16);
+  --hair-strong: rgba(14, 15, 17, 0.42);
 
-  /* signal is the exception, not the rule */
-  --cyan: #34e2ff;
-  --cyan-dim: #1a7d8f;
-  /* The app's own --down (web-app/src/index.css) -- was #ff3b4e, a
-     second red the dashboard never had. One red family across both
-     surfaces, same argument that dropped violet rather than
-     reconciling it (design review L2). */
-  --red: #fb7185;
-  /* Matches the app's own --amber exactly (web-app/src/index.css) --
-     reserved for a caveat/"worth a second look" treatment (small-sample
-     tags, historically-mixed framing), never a general brand color or an
-     "anomaly detected" indicator -- cyan is the one color that means
-     "Perch noticed" here, same as the app. 11.44:1 against --bg. */
-  --amber: #ffb454;
+  --night: #0c0d0f;
+  --night-ink: #eceae3;
+  --night-muted: #9a978f;
+  --night-hair: rgba(236, 234, 227, 0.14);
 
-  --display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  /* The signal. Fill only on paper (it is too light for text there);
+     --signal-ink is the readable version for words. */
+  --signal: #34e2ff;
+  --signal-ink: #006b7e;
+
+  --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 
-  --step--1: clamp(0.78rem, 0.75rem + 0.15vw, 0.88rem);
-  --step-0: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
-  --step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
-  --step-2: clamp(1.6rem, 1.35rem + 1.1vw, 2.3rem);
-  --step-3: clamp(2.1rem, 1.7rem + 1.8vw, 3.2rem);
-  --step-4: clamp(2.7rem, 2rem + 3vw, 4.6rem);
-  --step-5: clamp(3.4rem, 2.2rem + 5vw, 6.4rem);
-  --step-6: clamp(4rem, 2rem + 8vw, 9rem);
+  --edge: clamp(16px, 3.4vw, 56px);
+  --nav-h: 60px;
+  --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
 
-  --edge: clamp(1.25rem, 5vw, 5rem);
-  --rail-w: 7.25rem;
-  --nav-h: 4.25rem;
-  --line-strong: #2b3442;
-  --cyan-hover: #7deeff;
-  --glow-cyan: 0 0 10px 1px rgba(52, 226, 255, 0.55);
-  --radius-control: 4px;
-  --radius-card: 8px;
-  --radius-panel: 10px;
+  /* Aliases older shared files (PerchMark, ErrorBoundary, legal) read. */
+  --cyan: var(--signal);
+  --bg: var(--paper);
+  --ink-dim: var(--muted);
+  --display: var(--sans);
+  --font-display: var(--sans);
+  --step-1: 1.5rem;
 
-  /* The page's deliberate second black: manifesto, pricing, final CTA
-     and footer drop below --bg for a deeper act break. Tokenized so the
-     rhythm is a decision, not four stray hex literals (review L3). */
-  --bg-deep: #000;
-
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
-/* On-token scrollbars where the standard property is supported; where
-   it isn't (Safari), color-scheme: dark keeps the overlay scrollbars
-   legible on this background. Same rule as the app's index.css. */
-html { background: var(--bg); scrollbar-color: var(--line) transparent; }
-html, body { overscroll-behavior: none; }
+html { background: var(--paper); scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: var(--step-0);
-  line-height: 1.6;
+  font-size: clamp(16px, 0.95rem + 0.18vw, 18px);
+  line-height: 1.55;
+  font-feature-settings: 'cv11', 'ss03';
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
-#root { overflow-x: clip; }
-::selection { background: var(--cyan); color: var(--bg); }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+/* The one texture on the site: a faint paper tooth. */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+#root { position: relative; z-index: 1; overflow-x: clip; }
+::selection { background: var(--signal); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 a { color: inherit; }
-button { font: inherit; color: inherit; }
+button, input { font: inherit; color: inherit; }
+img { max-width: 100%; display: block; }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--edge); }
-.eyebrow {
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.eyebrow b { color: var(--cyan); font-weight: 500; }
-.eyebrow .dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 8px 1px var(--cyan);
-  flex: none;
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
-
 .skip-link {
   position: absolute; top: -100%; left: 1rem; z-index: 1000;
-  background: var(--cyan); color: var(--bg);
-  font-family: var(--mono); font-size: 0.85rem; font-weight: 600;
-  padding: 0.75em 1.2em; border-radius: 4px; text-decoration: none;
-  transition: top 0.2s ease;
+  background: var(--ink); color: var(--paper);
+  padding: 0.7em 1.1em; text-decoration: none; font-weight: 500;
 }
 .skip-link:focus { top: 1rem; }
 
-.demo-tag {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  color: var(--ink-faint);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0.15em 0.5em;
-  text-transform: uppercase;
+/* Shared type roles */
+.display {
+  font-family: var(--sans);
+  font-weight: 540;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.052em;
+  line-height: 0.9;
+  margin: 0;
+  text-wrap: balance;
 }
+.voice { font-family: var(--serif); font-style: italic; font-weight: 360; letter-spacing: -0.02em; font-variation-settings: 'opsz' 144; }
+.mono { font-family: var(--mono); font-size: 0.78em; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+  display: flex; gap: 0.9em; align-items: baseline; flex-wrap: wrap;
+  margin: 0;
+}
+.label b { color: var(--ink); font-weight: 500; }
+.lede { font-size: clamp(18px, 1rem + 0.45vw, 22px); line-height: 1.45; color: var(--ink-2); max-width: 34em; margin: 0; letter-spacing: -0.011em; }
+
+/* Section frame: full bleed, ruled at the top like a ledger page. */
+.sheet { position: relative; padding: clamp(64px, 8vw, 128px) var(--edge); border-top: 1px solid var(--hair); }
+.sheet-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem 1rem; margin-bottom: clamp(32px, 4.5vw, 64px); }
+.night { background: var(--night); color: var(--night-ink); border-top: 0; }
+.night .label { color: var(--night-muted); }
+.night .label b { color: var(--night-ink); }
+.night .lede { color: #c9c6be; }
+.night :focus-visible { outline-color: var(--night-ink); }
+
+/* Buttons: square, solid, one weight. */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.7em;
+  min-height: 48px; padding: 0 1.25em;
+  background: var(--ink); color: var(--paper);
+  border: 1px solid var(--ink); border-radius: 0;
+  font-weight: 500; letter-spacing: -0.01em; text-decoration: none; cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.btn:hover { background: var(--signal); color: var(--ink); }
+.btn-arrow { display: inline-block; transition: transform 0.45s var(--ease); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+.link {
+  text-decoration: none; font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease);
+}
+.link:hover { background-size: 0 1px; background-position: 100% 100%; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }
-
-/* The Watch Log page: content sits to the right of the fixed session
-   rail on wide screens and takes the full width beneath it. */
-.page { padding-left: calc(var(--rail-w) + var(--edge)); padding-right: var(--edge); max-width: calc(1180px + var(--rail-w) + 2 * var(--edge)); }
-@media (max-width: 960px) { .page { padding-left: var(--edge); } }

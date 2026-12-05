@@ -1,53 +1,37 @@
 import { useEffect, useState } from 'react'
 import { PerchLockup } from './PerchMark'
-import { LOGIN_URL, SIGNUP_URL } from '../config'
-import { track, withRef } from '../analytics'
-import './Nav.css'
 
 const LINKS = [
-  { href: '#reads', label: 'How it reads' },
-  { href: '#session', label: 'The session' },
-  { href: '#record', label: 'Record' },
-  { href: '#app', label: 'iPhone' },
+  { href: '/#reads', label: 'How it reads' },
+  { href: '/#count', label: 'The count' },
+  { href: '/#app', label: 'iPhone' },
+  { href: '/record', label: 'Journal' },
 ]
 
-export default function Nav({ status }) {
-  const [open, setOpen] = useState(false)
-  // The mark blooms once on arrival, then shows 'signal' while the
-  // scanner is live in an open session -- the same flag the product uses.
-  const [arrived, setArrived] = useState(false)
-  useEffect(() => { const t = setTimeout(() => setArrived(true), 900); return () => clearTimeout(t) }, [])
-  const live = status?.market?.state === 'open' && status?.sources?.[0]?.status === 'operational'
-  const markState = !arrived ? 'confirmed' : live ? 'signal' : 'idle'
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    if (!open) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+    const on = () => setScrolled(window.scrollY > 40)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   return (
-    <header className="nav">
-      <div className="nav-inner">
-        <a href="#top" className="nav-brand" aria-label="Perch home" onClick={() => setOpen(false)}>
-          <PerchLockup size={22} state={markState} />
+    <>
+      <p className="notice">
+        <span className="notice-dot" aria-hidden="true" />
+        <span>Perch is offline while we rebuild its data feed.<span className="notice-more"> Everything on this site comes from its journal.</span></span>
+        <a className="link" href="/#waitlist">Get told when it reopens</a>
+      </p>
+      <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
+        <a href="/" className="nav-brand" aria-label="Perch home">
+          <PerchLockup size={24} />
         </a>
         <nav className="nav-links" aria-label="Sections">
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>
-        <div className="nav-actions">
-          <a href={withRef(LOGIN_URL)} className="nav-login" onClick={() => track('login_cta_click', { source: 'nav' })}>Sign in</a>
-          <a href={withRef(SIGNUP_URL)} className="nav-cta" onClick={() => track('signup_cta_click', { source: 'nav' })}>Get access</a>
-        </div>
-        <button className="nav-burger" aria-expanded={open} aria-controls="nav-sheet" onClick={() => setOpen((v) => !v)}>
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
-          <span aria-hidden="true" className={`nav-burger-lines ${open ? 'is-open' : ''}`} />
-        </button>
-      </div>
-      <div id="nav-sheet" className={`nav-sheet ${open ? 'is-open' : ''}`} hidden={!open}>
-        {LINKS.map((l) => <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>)}
-        <a href={withRef(LOGIN_URL)} onClick={() => track('login_cta_click', { source: 'nav_sheet' })}>Sign in</a>
-        <a href={withRef(SIGNUP_URL)} className="nav-cta" onClick={() => track('signup_cta_click', { source: 'nav_sheet' })}>Get access</a>
-      </div>
-    </header>
+        <a className="btn nav-cta" href="/#waitlist">Join the waitlist</a>
+      </header>
+    </>
   )
 }

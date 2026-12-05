@@ -1,26 +1,21 @@
-import { PerchLockup } from './PerchMark'
-import { MARKET_STATE_LABEL } from '../lib/perchData'
-import './Footer.css'
-
-export default function Footer({ status, statusFailed = false }) {
-  const state = status?.market?.state
+export default function Footer() {
   return (
-    <footer className="footer" data-session-minutes="1200">
-      <div className="footer-row">
-        <PerchLockup size={20} />
-        <span className="footer-status">
-          <span className={`dot ${status ? '' : 'dot-off'}`} />
-          {status ? `${MARKET_STATE_LABEL[state] || state} · scanner ${status.sources?.[0]?.status || 'unknown'}` : statusFailed ? 'scanner status unreachable' : 'status unavailable'}
-        </span>
+    <footer className="footer">
+      <div className="footer-top">
+        <nav className="footer-links" aria-label="Footer">
+          <a href="/record">Journal</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <span>hello@perchmarkets.com</span>
+        </nav>
+        <p className="footer-fine">
+          Research only. Nothing here is a recommendation to buy or sell any security. Perch never places orders and has
+          no brokerage access. Archive figures come from Perch&rsquo;s own journal, built on Alpaca IEX five minute bars.
+        </p>
       </div>
-      <div className="footer-row footer-links">
-        <a href="/record">Record</a>
-        <a href="https://app.perchmarkets.com/">Dashboard</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="mailto:hello@perchmarkets.com">hello@perchmarkets.com</a>
-      </div>
-      <p className="footer-fine">Perch Markets. Market data by Alpaca (IEX). Research only — nothing here is a recommendation to buy or sell any security. Perch never places orders and has no brokerage access.</p>
+      <p className="footer-word" aria-hidden="true">
+        <span>Perch</span><i />
+      </p>
     </footer>
   )
 }

@@ -1,191 +1,27 @@
-/* Track-record page (docs/phase4-proof-engine-proposal.md, Part A).
-   Landing tokens only (see index.css) -- no new colors. Wins and
-   losses share the exact same typography; sign (+/-) and tabular
-   monospace figures do the work color would otherwise do. */
-
-.record-page {
-  padding-top: calc(var(--edge) * 1.6);
-  padding-bottom: calc(var(--edge) * 2);
-  max-width: 920px;
-}
-
-.record-header h1 {
-  font-family: var(--display);
-  font-size: var(--step-3);
-  font-weight: 600;
-  line-height: 1.15;
-  margin: 0.6em 0 0.4em;
-}
-
-.record-sub {
-  color: var(--ink-dim);
-  font-size: var(--step-0);
-  max-width: 56ch;
-  line-height: 1.6;
-}
-
-.record-section {
-  margin-top: calc(var(--edge) * 1.2);
-  padding-top: calc(var(--edge) * 1.2);
-  border-top: 1px solid var(--line);
-}
-
-.record-section h2 {
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  margin: 0 0 1.2em;
-}
-
-.record-methodology {
-  color: var(--ink);
-  font-size: var(--step-0);
-  line-height: 1.7;
-  max-width: 68ch;
-}
-
-.record-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1em;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 1.2em 1.4em;
-  max-width: 480px;
-}
-
-.record-stat-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5em 0;
-  border-bottom: 1px solid var(--line);
-}
-.record-stat-row:last-child { border-bottom: none; }
-
-.record-stat-label {
-  color: var(--ink-dim);
-  font-size: var(--step-0);
-}
-
-.record-stat-value {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--step-0);
-  color: var(--ink);
-}
-
-.record-significance {
-  margin-top: 1em;
-  color: var(--ink-dim);
-  font-size: var(--step--1);
-  line-height: 1.6;
-}
-
-.record-not-enough,
-.record-loading,
-.record-error {
-  color: var(--ink-dim);
-  font-size: var(--step-0);
-  max-width: 60ch;
-  line-height: 1.6;
-}
-
-.record-error { color: var(--amber); }
-
-.record-table {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.record-row {
-  display: grid;
-  grid-template-columns: 13em 6em 6.5em 1fr 6em;
-  gap: 1em;
-  align-items: center;
-  padding: 0.8em 1.2em;
-  border-bottom: 1px solid var(--line);
-}
-.record-row:last-child { border-bottom: none; }
-
-.record-row-head {
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  background: var(--bg-1);
-}
-
-.record-row-sent {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--step--1);
-  color: var(--ink-dim);
-}
-
-.record-row-symbol {
-  font-family: var(--mono);
-  font-weight: 600;
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-}
-
-.record-badge {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--cyan);
-  border: 1px solid var(--cyan-dim);
-  border-radius: 999px;
-  padding: 0.1em 0.6em;
-}
-
-.record-row-direction {
-  font-family: var(--mono);
-  font-size: var(--step--1);
-  color: var(--ink-dim);
-}
-
-.record-row-headline {
-  color: var(--ink);
-  font-size: var(--step--1);
-  line-height: 1.5;
-}
-
-.record-row-outcome {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--step-0);
-  text-align: right;
-  color: var(--ink);
-}
-
-.record-pending {
-  color: var(--ink-faint);
-  font-style: italic;
-}
-
-.record-footer {
-  margin-top: calc(var(--edge) * 1.2);
-  padding-top: 1.5em;
-  border-top: 1px solid var(--line);
-  color: var(--ink-faint);
-  font-family: var(--mono);
-  font-size: var(--step--1);
-}
-
-@media (max-width: 720px) {
-  .record-row {
-    grid-template-columns: 1fr;
-    gap: 0.3em;
-  }
-  .record-row-head { display: none; }
-  .record-row-outcome { text-align: left; }
+.rec { padding: clamp(40px, 6vw, 96px) var(--edge) clamp(72px, 9vw, 140px); }
+.rec-head { display: grid; gap: 28px; margin-bottom: clamp(48px, 6vw, 88px); }
+.rec-title { font-size: clamp(40px, 6vw, 108px); max-width: 12em; }
+.rec-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair-strong); margin-bottom: clamp(40px, 5vw, 72px); }
+.rec-sum div { padding: 20px 20px 22px 0; }
+.rec-sum div + div { padding-left: 20px; border-left: 1px solid var(--hair); }
+.rec-sum .mono { font-size: clamp(26px, 2.6vw, 40px); font-weight: 500; letter-spacing: -0.04em; }
+.rec-sum p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.rec-scroll { overflow-x: auto; margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge); }
+.rec-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; }
+.rec-table thead th { position: sticky; top: var(--nav-h); background: var(--paper); text-align: left; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--ink); z-index: 2; }
+.rec-table td, .rec-table tbody th { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hair); vertical-align: top; font-weight: 400; }
+.rec-table tbody th { font-weight: 600; letter-spacing: -0.01em; }
+.rec-table .mono { font-size: 12.5px; }
+.rec-h { max-width: 42em; }
+.rec-log td, .rec-log th { color: var(--muted); }
+.rec-alert { background: rgba(52, 226, 255, 0.16); }
+.rec-tier { display: inline-block; min-width: 4.2em; padding: 1px 6px; font-family: var(--mono); font-size: 11px; border: 1px solid var(--hair-strong); }
+.rec-tier-alert { background: var(--signal); border-color: var(--ink); color: var(--ink); }
+.rec-tier-high { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.rec-muted { color: var(--muted); }
+.rec-fine { margin: 32px 0 0; font-size: 13px; color: var(--muted); max-width: 52em; }
+@media (max-width: 760px) {
+  .rec-sum { grid-template-columns: 1fr 1fr; }
+  .rec-sum div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .rec-sum div:nth-child(n+3) { border-top: 1px solid var(--hair); }
 }

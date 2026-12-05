@@ -1,21 +1,21 @@
-import './Boundary.css'
-
 const LINES = [
-  ['Watches', 'a fixed list of US equities on closed five-minute bars, premarket through after hours.'],
-  ['Never', 'places an order, holds a key to your brokerage, or tells you what to buy.'],
-  ['Journals', 'every observation before anyone sees it, including the ones below threshold.'],
-  ['Publishes', 'its own record with the losing streaks left in.'],
+  ['Watches', 'A fixed list of US stocks on closed five minute bars. Nothing else.'],
+  ['Writes it down', 'Every observation goes in the journal before anyone sees it, including the ones it keeps quiet.'],
+  ['Explains', 'One sentence per alert, with the numbers in it, so you can check the claim yourself.'],
+  ['Never trades', 'No orders, no keys to your brokerage, no tips on what to buy. You decide.'],
 ]
 
 export default function Boundary() {
   return (
-    <section className="boundary" data-session-minutes="960" data-session-minutes-end="990">
-      <p className="eyebrow"><b>16:00</b> the boundary</p>
-      <h2 className="h2">We watch. You decide.</h2>
+    <section className="sheet boundary" aria-labelledby="boundary-title">
+      <div className="sheet-head">
+        <p className="label"><b>03</b><span>The boundary</span></p>
+      </div>
+      <h2 id="boundary-title" className="sr-only">What Perch does and does not do</h2>
       <dl className="boundary-list">
-        {LINES.map(([verb, rest]) => (
+        {LINES.map(([verb, rest], i) => (
           <div key={verb} className="boundary-row">
-            <dt>{verb}</dt>
+            <dt className="display">{i === 3 ? <span className="voice">{verb}.</span> : `${verb}.`}</dt>
             <dd>{rest}</dd>
           </div>
         ))}
