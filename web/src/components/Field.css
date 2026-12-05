@@ -114,12 +114,12 @@
 .field-tip-out { font-size: 13px; color: var(--ink-2); }
 
 .field-foot {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start;
   padding-top: 18px;
 }
 .field-read { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 44em; min-height: 3em; }
 .field-read b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.field-tape { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.field-tape { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
 .field-tape button {
   display: inline-flex; align-items: center; gap: 7px;
   height: 30px; padding: 0 9px 0 0;
