@@ -1,7 +1,0 @@
-.footer { padding: 3rem 0 3.5rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.74rem; color: var(--ink-dim); }
-.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-.footer-status { display: inline-flex; align-items: center; gap: 0.6em; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.66rem; }
-.footer-status .dot-off { background: var(--ink-faint); box-shadow: none; animation: none; }
-.footer-links { margin-top: 1.5rem; justify-content: flex-start; gap: 1.6rem; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.68rem; }
-.footer-links a { color: var(--ink-dim); text-decoration: none; } .footer-links a:hover { color: var(--ink); }
-.footer-fine { margin: 1.6rem 0 0; max-width: 70ch; line-height: 1.6; color: var(--ink-faint); font-family: var(--sans); font-size: 0.82rem; }

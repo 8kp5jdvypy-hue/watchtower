@@ -1,18 +1,16 @@
 # Perch Markets
 
-> Perch is a market scanner that watches a fixed list of US equities on five-minute bars, flags moves that stand out from each name's own history, explains the evidence in plain language, and publishes its own track record including the misses. It never places orders and has no brokerage access. Research only; nothing on the site is a recommendation to buy or sell any security.
+> Perch is a stock scanner that watches a fixed list of US stocks on five minute bars, writes down every move that stands out from that stock's own history, and sends an alert only when the evidence is loud, explained in one sentence with the numbers in it. It never places orders and has no brokerage access. Perch is offline while its data feed is rebuilt; the site shows its journal from Jan 2 to Aug 10, 2026. Research only; nothing on the site is a recommendation to buy or sell any security.
 
 ## Pages
 
-- [Home](https://perchmarkets.com/): the session walk-through, how a signal reads, the boundary, and the public record
-- [Track record](https://perchmarkets.com/record): every tracked HIGH alert with its recorded outcome
-- [Dashboard](https://app.perchmarkets.com/): sign in with an email link (beta)
+- [Home](https://perchmarkets.com/): one real session (Aug 5, 2026) replayed, one alert taken apart, the whole journal's 30 minute count, and the waitlist
+- [Journal](https://perchmarkets.com/record): all 197 rows Perch scored on Aug 5, 2026, with tiers and outcomes
 
-## Data
+## Key facts
 
-- [Public track record API](https://api.perchmarkets.com/public/track-record): JSON, no auth
-- [Service status](https://api.perchmarkets.com/v1/status): JSON, no auth
-- [Methodology](https://api.perchmarkets.com/v1/methodology): JSON, no auth
+- Journal: 22,906 detections, 147 sessions, 17 stocks, Jan 2 to Aug 10, 2026
+- Of 20,024 moves checked thirty minutes later, 10,000 kept going (49.9%). Perch flags unusual moves; it does not predict direction.
 
 ## Contact
 

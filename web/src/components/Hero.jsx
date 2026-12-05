@@ -1,40 +1,41 @@
-import { MARKET_STATE_LABEL } from '../lib/perchData'
-import { SIGNUP_URL } from '../config'
-import { track, withRef } from '../analytics'
-import './Hero.css'
+import { useCallback, useRef } from 'react'
+import Field from './Field'
+import { ALERTS, DAY } from '../lib/archive'
 
-export default function Hero({ status, statusFailed = false, record }) {
-  const state = status?.market?.state
-  const feed = status?.sources?.[0]
-  const tracked = record?.track_record?.sample_size
+export default function Hero() {
+  const seenRef = useRef(null)
+  const sentRef = useRef(null)
+  // The replay reports running counts many times a second; write them
+  // straight to the DOM so the field doesn't re-render every frame.
+  const onCounts = useCallback((seen, sent) => {
+    if (seenRef.current) seenRef.current.textContent = seen
+    if (sentRef.current) sentRef.current.textContent = sent
+  }, [])
   return (
-    <section className="hero" id="top" data-session-minutes="420" data-session-minutes-end="560">
-      <p className="eyebrow hero-status" aria-live="polite">
-        <span className={`dot ${status ? '' : 'dot-off'}`} />
-        {status ? (
-          <>
-            <b>{MARKET_STATE_LABEL[state] || state}</b>
-            <span className="hero-sep">/</span>
-            {feed?.status === 'operational' ? 'scanner live' : feed?.status === 'stale' ? 'scanner stale' : feed?.status || 'status unknown'}
-            <span className="hero-sep">/</span>
-            {new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(status.generatedAt))} ET
-          </>
-        ) : statusFailed ? 'scanner status unreachable' : 'connecting to the scanner…'}
-      </p>
-      <h1 className="hero-title">
-        The market moves.<br />
-        <span className="hero-title-accent">Perch notices.</span>
-      </h1>
-      <p className="hero-lede">
-        A scanner that watches a fixed list of US equities on five-minute bars, flags the moves that
-        stand out from their own history, and explains the evidence in plain words. It never trades.
-        {tracked ? <> It publishes its record — all {tracked} tracked calls, including the misses.</> : null}
-      </p>
-      <div className="hero-actions">
-        <a className="btn btn-primary" href={withRef(SIGNUP_URL)} onClick={() => track('signup_cta_click', { source: 'hero' })}>Get access</a>
-        <a className="btn btn-ghost" href="#session">Walk through today's session</a>
+    <section className="hero" id="top">
+      <div className="hero-top">
+        <p className="label"><b>Session replay</b><span>Wed, Aug 5, 2026</span><span>09:30 to 16:00 ET</span><span>17 stocks</span></p>
+        <dl className="hero-count" aria-label="Running count">
+          <div><dt>Noticed</dt><dd ref={seenRef} className="num">{DAY.length}</dd></div>
+          <div className="is-sent"><dt>Said out loud</dt><dd ref={sentRef} className="num">{ALERTS.length}</dd></div>
+        </dl>
       </div>
-      <p className="hero-fine">Free while Perch is in beta. An email link signs you in; no card, no password.</p>
+      <h1 className="display hero-title">
+        Perch noticed 197 moves.<br />
+        It spoke up <span className="voice">nine times.</span>
+      </h1>
+      <Field onCounts={onCounts} />
+      <div className="hero-bottom">
+        <p className="lede">
+          Perch watches a fixed list of US stocks, five minutes at a time. It writes down every move that breaks
+          from that stock&rsquo;s own history and only speaks when the evidence is loud, in one sentence you can check.
+          It never trades.
+        </p>
+        <div className="hero-actions">
+          <a className="btn" href="#waitlist">Join the waitlist <span className="btn-arrow" aria-hidden="true">→</span></a>
+          <a className="link" href="#reads">Read one alert</a>
+        </div>
+      </div>
     </section>
   )
 }

@@ -1,0 +1,146 @@
+.field-wrap { margin: 0; }
+.field {
+  position: relative;
+  height: clamp(320px, 47vh, 560px);
+  margin: 0 calc(var(--edge) * -1);
+  border-top: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair-strong);
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.field.is-dragging { cursor: ns-resize; }
+.field-plot { position: absolute; inset: 0 var(--edge); }
+.field-grid, .field-dots { position: absolute; inset: 0; }
+
+.field-session { position: absolute; top: 0; bottom: 0; background: rgba(14, 15, 17, 0.025); }
+.field-vline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--hair); }
+.field-vline.is-last .field-vlabel { left: auto; right: 6px; }
+.field-vlabel { position: absolute; bottom: 8px; left: 6px; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.field-hline { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dotted var(--hair); }
+.field-hlabel { position: absolute; right: 0; top: 3px; font-size: 11px; color: var(--muted); }
+
+/* The marks. Tiers are told apart by size and fill, not by color;
+   color belongs to the nine that were sent. */
+.fd {
+  position: absolute;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 15, 17, 0.5);
+  background: transparent;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), background 0.3s;
+}
+.fd-medium { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: rgba(14, 15, 17, 0.55); border-color: transparent; }
+.fd-high { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--ink); border-color: var(--ink); }
+.fd-alert {
+  width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px;
+  border-radius: 0;
+  background: var(--signal);
+  border: 1.5px solid var(--ink);
+  z-index: 2;
+  display: grid; place-items: center;
+  translate: calc(var(--fan, 0) * 19px) 0;
+}
+.fd-no { font-family: var(--mono); font-size: 9.5px; font-weight: 600; line-height: 1; color: var(--ink); }
+.fd.is-under { opacity: 0.32; }
+.fd-alert.is-under { opacity: 1; background: var(--paper); }
+.fd.is-hover { transform: scale(1.7); opacity: 1; z-index: 3; }
+.fd-alert.is-hover { transform: scale(1.25); }
+
+/* Replay: hidden until the script starts the clock (no-JS shows all). */
+.js .field.is-idle .fd { opacity: 0; }
+.field.is-play .fd { animation: fd-in 900ms var(--ease) calc(var(--d) * 1ms) both; }
+.field.is-play .fd-alert { animation-name: fd-alert-in; animation-duration: 1300ms; }
+@keyframes fd-in { from { opacity: 0; transform: translateY(10px) scale(0.3); } }
+@keyframes fd-alert-in {
+  0% { opacity: 0; transform: scale(0.2); box-shadow: 0 0 0 0 rgba(52, 226, 255, 0.9); }
+  40% { opacity: 1; transform: scale(1); }
+  100% { box-shadow: 0 0 0 22px rgba(52, 226, 255, 0); }
+}
+
+.field-cursor {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 0; border-left: 1px solid var(--ink);
+  opacity: 0; pointer-events: none;
+}
+.field.is-play .field-cursor { opacity: 1; }
+.field-clock {
+  position: absolute; top: -1px; left: 0;
+  background: var(--ink); color: var(--paper);
+  font-size: 11px; padding: 3px 6px;
+  transform: translateY(-100%);
+}
+
+.field-th { position: absolute; left: calc(var(--edge) * -1); right: calc(var(--edge) * -1); height: 0; z-index: 4; transition: top 0.08s linear; }
+.field.is-idle .field-th, .field.is-play .field-th { opacity: 0; pointer-events: none; }
+.field.is-done .field-th { animation: th-in 900ms var(--ease) both; }
+@keyframes th-in { from { opacity: 0; transform: translateY(-14px); } }
+.field-th-line { position: absolute; left: 0; right: 0; top: 0; border-top: 1.5px dashed var(--ink); }
+.field-th-handle {
+  position: absolute; left: var(--edge); top: 0;
+  transform: translateY(-50%);
+  display: inline-flex; align-items: center; gap: 0.75em;
+  height: 34px; padding: 0 0.8em;
+  background: var(--ink); color: var(--paper);
+  border: 0; border-radius: 0;
+  font-size: 12px;
+  cursor: ns-resize; touch-action: none;
+}
+.field-th-handle:hover, .field-th-handle:focus-visible { background: var(--signal); color: var(--ink); }
+.field-th-grip { font-size: 13px; }
+.field-th-count { opacity: 0.7; }
+
+.field-tip {
+  position: absolute; z-index: 6;
+  width: min(300px, 70vw);
+  margin: 14px 0 0 14px;
+  transform: translateY(-100%) translateY(-28px);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 12px 14px 13px;
+  display: grid; gap: 6px;
+  pointer-events: none;
+  box-shadow: 6px 6px 0 rgba(14, 15, 17, 0.12);
+}
+.field-tip.is-left { margin-left: -14px; transform: translateX(-100%) translateY(-100%) translateY(-28px); }
+.field-tip.is-below { transform: translateY(14px); }
+.field-tip.is-left.is-below { transform: translateX(-100%) translateY(14px); }
+.field-tip-meta { font-size: 11px; color: var(--muted); }
+.field-tip-text { font-family: var(--mono); font-size: 13px; line-height: 1.35; font-weight: 500; }
+.field-tip-tier { font-size: 13px; font-weight: 500; }
+.field-tip-tier.tier-alert { color: var(--signal-ink); }
+.field-tip-out { font-size: 13px; color: var(--ink-2); }
+
+.field-foot {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: start;
+  padding-top: 18px;
+}
+.field-read { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 44em; min-height: 3em; }
+.field-read b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.field-tape { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.field-tape button {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 9px 0 0;
+  border: 1px solid var(--hair-strong); background: transparent; border-radius: 0;
+  font-size: 13px; cursor: default;
+}
+.field-tape button:hover, .field-tape button:focus-visible { border-color: var(--ink); }
+.field-tape .tape-no {
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  background: var(--signal); border-right: 1px solid var(--ink); font-weight: 600; font-size: 11px;
+}
+.field-tape .mono { font-size: 12px; color: var(--muted); }
+.field-tape b { font-weight: 600; letter-spacing: -0.01em; }
+
+@media (max-width: 760px) {
+  .field { height: 62vh; min-height: 380px; }
+  .field-hlabel { display: none; }
+  .field-vline:nth-child(odd):not(.is-last) .field-vlabel { display: none; }
+  .fd-alert { translate: calc(var(--fan, 0) * 15px) 0; }
+  .field-foot { grid-template-columns: 1fr; }
+  .field-tape { justify-content: flex-start; }
+  .fd-alert { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+  .fd-no { font-size: 8px; }
+}
